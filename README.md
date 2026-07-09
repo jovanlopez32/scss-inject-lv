@@ -1,4 +1,4 @@
-# Auto SCSS Injector Hola a tods
+# Auto SCSS Injector Adios a todos
 
 Herramienta local de *live preview* para maquetar sobre un CMS basado en componentes
 (drag & drop) donde el **SCSS y el JS se escriben directamente en la plataforma**.
