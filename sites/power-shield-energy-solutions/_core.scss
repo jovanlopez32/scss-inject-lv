@@ -1,0 +1,33 @@
+// =====================================================================
+//  CORE / PLATAFORMA  —  STUB TEMPORAL
+// ---------------------------------------------------------------------
+//  Estos símbolos los inyecta el CMS globalmente desde el tema
+//  (Theme/54: carpetas `cMixins/` y `helpers/`). El servidor NO expone
+//  esos .scss crudos (dan 404), así que aquí van valores reconstruidos
+//  para que la compilación local no truene.
+//
+//  ⚠️  REEMPLAZA estos valores con los REALES del CMS en cuanto los
+//      consigas (ver README → "Conseguir los archivos core del CMS").
+// =====================================================================
+
+// --- Bootstrap breakpoints (valores por defecto de Bootstrap 3) ---
+$screen-xs-min: 480px !default;
+$screen-sm-min: 768px !default;
+$screen-md-min: 992px !default;
+$screen-lg-min: 1200px !default;
+
+// --- Color derivado del primario (VERIFICAR contra el CMS) ---
+$primary-dark: #6ba32f !default;
+
+// --- Mixin responsive-pixels ---
+// Reconstruido a partir de su uso en _ContactUs.scss:
+//   @include responsive-pixels(font-size, 29, 60, 768, 1920, false);
+@mixin responsive-pixels($prop, $min, $max, $min-vw: 320, $max-vw: 1920, $important: false) {
+    @if $important {
+        #{$prop}: #{$min}px !important;
+        #{$prop}: calc(#{$min}px + (#{$max} - #{$min}) * ((100vw - #{$min-vw}px) / (#{$max-vw} - #{$min-vw}))) !important;
+    } @else {
+        #{$prop}: #{$min}px;
+        #{$prop}: calc(#{$min}px + (#{$max} - #{$min}) * ((100vw - #{$min-vw}px) / (#{$max-vw} - #{$min-vw})));
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "auto-scss-injector",
+  "version": "1.0.0",
+  "description": "Live preview de SCSS/JS inyectado sobre un sitio del CMS, con carpeta de trabajo por dealer.",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node main.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "sass": "^1.86.3"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "puppeteer": "^24.6.1"
+  }
+}

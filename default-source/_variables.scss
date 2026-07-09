@@ -1,0 +1,278 @@
+/*=== Main Color Variables ===*/
+$brand-primary                              :   #85c241; // Override Primary Bootstrap Color
+$brand-secondary		                    :	#2f2f2f; // Secondary Site Color
+$support-color                              :   #cccccc;
+
+$primecolor-contrast                        :   #222; // Color used over primary color. (Search Icon, Buttons, Item Group headers)
+
+
+
+//*=========== Custom Font ===========*//	
+@import 'https://fonts.googleapis.com/css?family=Roboto:100,300,400,700|Roboto+Slab:400,700';
+
+$site-fontfamily                            :   "Roboto", Arial, Helvetica, sans-serif;
+$headings-font-family                       :   "Roboto Slab", "Times New Roman", Times, serif;
+
+//=====================================//
+//-------------- Header ---------------//
+//=====================================//
+
+$header-bgcolor                             :   #000; // Header Background Color  
+
+$header-displaybgimage                      :   false; // Set to false to hide Header background image - $header-heroshot-bg must be set to "false" for this to funcion correctly.
+$header-bgimage                             :   url(""); // Background image for Header
+
+$header-heroshot-bg                         :   true; // Set to true to allow for the Hero Shot image to be used as the Header background. This will add an additional padding-top property to the .sft-cover area.
+$header-heroshot-padding                    :   175px; // If $header-heroshot-bg is true, set this to the height of the header in order to add enough padding for the hero shot to go behind the header but keep the content in the same place.
+$header-heroshot-bgcolor                    :   rgba($header-bgcolor, 0.6); // Set a background color with a transparency on top of the Hero Shot image in the Header.
+
+$header-mainiconcolor                       :   $brand-primary; // Color for most Header Font Awesome colors (Mainly Contact Info Icons)
+$header-secondaryiconcolor                  :   $brand-primary;  // Color for other Header Font Awesome icon colors (Search icon)
+
+/*============ Dealer Logo =============*/
+$dealer-bgcolor                             :   $brand-primary; // Background Color of Dealer Logo Area
+
+/*======== Contact Information =========*/
+$contactinfo-textcolor                      :   #fff; // Text Color of Header Contact Info
+
+$contactinfo-linkcolor                      :   #fff; // Link Color of Header Contact Info
+$contactinfo-linkhvrcolor                   :   #fff; // Link Hover  Color of Header Contact Info
+
+/*======= Social Media Styling =========*/
+$smedia-iconsize                            :   24px; // Social Media Icon Size
+
+$smedia-darkBG                              :   true; // Turn to true when a white icon is needed on a dark background
+
+$smedia-displaycircle                       :   false; // Change to true to display circle social media icons.
+$smedia-bgsize                              :   26px; // Height and Width of Social Media Icon Background
+$smedia-bg-borderradius                     :   100%; // Border Radius of Social Media Icon Background
+
+/*========= Search Button Style =========*/
+$search-btn-bg                              :   $brand-primary;
+$search-btn-hvrbg                           :   $primary-dark;
+$search-btn-iconcolor                       :   $primecolor-contrast;
+
+/*========= Primary Navigation =========*/
+$primenav-bgcolor                           :   #000; // Nav background color
+$primenav-topborder                         :   0px; // Top border of nav on larger viewports
+$primenav-btmborder                         :   0px; // Bottom border of nav
+
+$primenav-linkcolor                         :   #fff; // Nav parent link color
+$primenav-linkhvrcolor                      :   $primecolor-contrast; // Nav Parent link hover color
+
+$primenav-link-bgcolor                      :   transparent; // Nav parent link background color
+$primenav-link-bgvrcolor                    :   $brand-primary; // Nav parent link background hover color
+
+$primenav-dropdown-bgcolor                  :   $brand-primary; // Dropdown menu background color
+$primenav-dropdown-border                   :   1px solid $primary-dark; // Dropdown menu outside border
+$primenav-dropdown-childborder              :   1px solid $primary-dark;  // Dropdown menu inside border
+
+$primenav-dropdown-linkcolor                :   $primecolor-contrast; //  Dropdown link color
+$primenav-dropdown-linkhvrcolor             :   #fff; // Dropdown link hover color
+
+$primenav-dropdown-linkbghvrcolor           :   $brand-secondary; // Dropdown link background hover color
+
+$primenav-fontfamily                        :   $site-fontfamily; //Use $site-fontfamily for the body font, $headings-font-family for the heading font, or your own custom font property.
+$primenav-dropdown-fontfamily               :   $site-fontfamily; //Use $site-fontfamily for the body font, $headings-font-family for the heading font, or your own custom font property.
+$primenav-fontsize                          :   16px; // Nav parent link font size
+$primenav-texttransform                     :   uppercase; // Nav parent link text transform
+$primenav-fontstyle                         :   normal; // Nav parent link font style
+$primenav-fontweight                        :   normal; // Nav parent link font weight
+
+$primenav-dividerdisplay                    :   false; // Boolean dictating whether or not to display nav parent link $primenav-dividerdisplay
+$primenav-dividercolor                      :   #fff; // Nav parent link divider color
+
+$primenav-dropdownicon-display              :   false; // Display navigation dropdown icon on larger viewport screens
+
+/*====== Primary Navigation Mobile Styles ======*/
+$primenav-mobile-linkcolor                  :   $primenav-linkcolor;  // Mobile nav parent link color
+$primenav-mobile-iconcolor                  :   #fff; // Mobile Nav search and nav icon color
+
+$primenav-mobile-fontsize                   :   $primenav-fontsize; // Mobile nav parent link font size
+$primenav-mobile-dropdown-fontsize          :   14px; // Mobile nav child link font size
+
+$primenav-mobile-dropdownicon-display       :   true; // Boolean dictating whether or not the nav child link icons appear
+$primenav-mobile-dropdownicon               :   '\f101'; // Unicode character for nav child link icon. To add a different icon find the unicode character or the desired icon at http://fontawesome.io/
+
+$primenav-mobile-iconanimation              :   true; // Boolean dictating whether or not the mobile nav hamburger menu icon will animate into an X
+
+//=========================================//
+//-------------- End Header ---------------//
+//=========================================//
+
+
+//=========================================//
+//----------------- CTAs ------------------//
+//=========================================//
+
+//Add the .primary-cta class to the ctas (in layout manager) to apply these styles
+$primary-cta-title-color                    :   #fff;
+$primary-cta-title-fontsize                 :   30px;
+$primary-cta-title-fontweight               :   700;
+$primary-cta-title-fontfamily               :   $headings-font-family;
+
+$primary-cta-subtitle-color                 :   #fff;
+$primary-cta-subtitle-fontsize              :   20px;
+$primary-cta-subtitle-fontweight            :   400;
+$primary-cta-subtitle-fontfamily            :   $site-fontfamily;
+
+$primary-cta-title-color-mobile             :   #fff;
+$primary-cta-title-fontsize-mobile          :   30px;
+$primary-cta-title-fontweight-mobile        :   700;
+$primary-cta-title-fontfamily-mobile        :   $headings-font-family;
+
+$primary-cta-subtitle-color-mobile          :   #fff;
+$primary-cta-subtitle-fontsize-mobile       :   20px;
+$primary-cta-subtitle-fontweight-mobile     :   400;
+$primary-cta-subtitle-fontfamily-mobile     :   $site-fontfamily;
+
+//Add the .secondary-cta class to the ctas (in the layout manager) to apply these styles
+$secondary-cta-title-color                  :   #fff;
+$secondary-cta-title-fontsize               :   30px;
+$secondary-cta-title-fontweight             :   700;
+$secondary-cta-title-fontfamily             :   $headings-font-family;
+
+$secondary-cta-subtitle-color               :   #fff;
+$secondary-cta-subtitle-fontsize            :   20px;
+$secondary-cta-subtitle-fontweight          :   400;
+$secondary-cta-subtitle-fontfamily          :   $site-fontfamily;
+
+$secondary-cta-title-color-mobile           :   #fff;
+$secondary-cta-title-fontsize-mobile        :   30px;
+$secondary-cta-title-fontweight-mobile      :   700;
+$secondary-cta-title-fontfamily-mobile      :   $headings-font-family;
+
+$secondary-cta-subtitle-color-mobile        :   #fff;
+$secondary-cta-subtitle-fontsize-mobile     :   20px;
+$secondary-cta-subtitle-fontweight-mobile   :   400;
+$secondary-cta-subtitle-fontfamily-mobile   :   $site-fontfamily;
+
+//Add the .tertiary-cta class to the ctas (in the layout manager) to apply these styles
+$tertiary-cta-title-color                   :   #fff;
+$tertiary-cta-title-fontsize                :   30px;
+$tertiary-cta-title-fontweight              :   700;
+$tertiary-cta-title-fontfamily              :   $headings-font-family;
+
+$tertiary-cta-subtitle-color                :   #fff;
+$tertiary-cta-subtitle-fontsize             :   20px;
+$tertiary-cta-subtitle-fontweight           :   400;
+$tertiary-cta-subtitle-fontfamily           :   $site-fontfamily;
+
+$tertiary-cta-title-color-mobile            :   #fff;
+$tertiary-cta-title-fontsize-mobile         :   30px;
+$tertiary-cta-title-fontweight-mobile       :   700;
+$tertiary-cta-title-fontfamily-mobile       :   $headings-font-family;
+
+$tertiary-cta-subtitle-color-mobile         :   #fff;
+$tertiary-cta-subtitle-fontsize-mobile      :   20px;
+$tertiary-cta-subtitle-fontweight-mobile    :   400;
+$tertiary-cta-subtitle-fontfamily-mobile    :   $site-fontfamily;
+//=========================================//
+//--------------- End CTAs ----------------//
+//=========================================//
+
+
+//==========================================//
+//-------------- Main Content --------------//
+//==========================================//
+
+$maincontent-fontcolor                      :   #222; // All site font color
+
+$component-title-fontcolor                  :   $primecolor-contrast;
+$component-title-bgcolor                    :   $brand-primary;
+
+$maincontent-linkcolor                      :   $brand-primary; // All site link color
+$maincontent-linkhvrcolor                   :   $brand-secondary; // All site link hover color
+
+$maincontent-primeheader-fontcolor          :   $brand-primary; // Main header tag font color (h1 & h2)
+$maincontent-otherheader-fontcolor          :   $maincontent-fontcolor; // Other header tag font color (h3 & h4)
+
+/*======= Logobar ======*/
+
+$logobar-border                             :   0px solid #bfbfbf; // Border for individual logos in logobar
+
+/*======= Hours of Operation ======*/
+
+$hours-header-fontsize                      :   18px; // Hours header font size
+$hours-header-fontweight                    :   normal; // Hours header font weight
+$hours-header-fontstyle                     :   normal; // Hours header font style
+$hours-header-fontcolor                     :   $component-title-fontcolor ; // Hours header font color
+$hours-header-bgcolor                       :   $component-title-bgcolor; // Hours header background color
+
+$hours-content-fontsize                     :   13px; // Hours content font size
+
+$hours-content-fontcolor                    :   $maincontent-fontcolor; // Hours content font color
+$hours-content-bgcolor                      :   transparent; // Hours component background color
+
+$hours-content-headerfont-size              :   22px; // Header in content font size
+$hours-header-headerfont-fontweight         :   normal; // Header in content font weight
+$hours-heade-headerfontr-fontstyle          :   normal; // Header in content font style
+
+/*============ Item Groups =============*/
+
+// Item Groups Styles
+$featuredItems-style                        :   3; //Choose 1, 2, or 3. Defaults to 3 if an incorrect value is given.
+$featuredItems-style-color                  :   $brand-primary; // Main color used for the styling of the Item Groups
+
+$featuredItems-padding                      :   0px; // Padding of entire Item Group Component
+$featuredItems-margin                       :   0px; // Margin of entire Item Group Component
+
+// Title
+
+$featuredItems-title-color                  :   #222; // Featured Items Title Color
+$featuredItems-title-fontsize               :   30px; // Featured Items Title font Size
+$featuredItems-title-texttransform          :   uppercase; // Featured Items Title text transform
+$featuredItems-title-fontweight             :   bold; // Featured Items Title font weight
+$featuredItems-title-fontstyle              :   normal; // Featured Items Title font style
+
+/*=========== Merchandising ===========*/
+
+$offer-margin                               :   30px 0px 0px 0px; // Offer Rotator Margins
+
+$merch-thumbnail-bgcolor                    :   #23272e; // Thumbnail preview area background color
+
+$merch-mobileicon-bgcolor                   :   #909090; // Mobile Icon color
+$merch-mobileicon-bgactivecolor             :   $brand-primary; // Mobile icon active state color
+
+$merch-desktop-imgpreview-focuscolor        :   $brand-primary; // Thumbnail preview focus outline color
+
+//==============================================//
+//-------------- End Main Content --------------//
+//==============================================//
+
+//=========================================//
+//--------------- Footer ------------------//
+//=========================================//
+
+$footer-margin                              :   0px; // Footer Margin
+$footer-padding                             :   0px; // Footer padding
+
+$footer-bgcolor                             :   #2f2f2f; // Footer background color
+$footer-separatorborder                     :   1px solid #5e6063; // Footer center divider color
+
+// Generic Footer Colors
+$footer-textcolor                           :   #fff; // Generic footer text color
+$footer-fontsize                            :   13px; // Generic footer text/link font size
+
+$footer-linkcolor                           :   $footer-textcolor; // Generic footer link color
+$footer-linkhvrcolor                        :   $footer-textcolor; // Generic footer link hover color
+
+$footericon-color                           :   $brand-primary; // Generic footer icon colors
+
+$footercopyright-textcolor                  :   #fff; // Text color for the footer copyright info
+
+// Footer Navigation
+$footernav-linkcolor                        :   $footercopyright-textcolor; // Link color for the Footer Navigation
+$footernav-hvrlinkcolor                     :   $footercopyright-textcolor; // Hover link color for the Footer Navigation
+$footernav-bordercolor                      :   $footercopyright-textcolor; // Color of footer nav dividers
+
+// Footer Social Media
+$footersmedia-darkBG                        :   false; // Turn to true when a white icon is needed on a dark background
+
+$smedia-footer-displaycircle                :   true; // Change to true to display circle social media icons.
+$smedia-footer-bgsize                       :   26px; // Height and Width of Social Media Icon Background
+$smedia-footer-bg-borderradius              :   100%; // Border Radius of Social Media Icon Background
+
+$footerA-footersmedia-iconsize              :   14px; // Social media icon size for Footer A
+$footerB-footersmedia-iconsize              :   14px; // Social media icon size for Footer B
+$footerC-footersmedia-iconsize              :   14px; // Social media icon size for Footer C

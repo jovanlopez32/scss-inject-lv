@@ -1,0 +1,40 @@
+.ari-layout.homepg, .ari-layout.internal, .ari-layout.contact-pg{
+    .contain{
+        @media(min-width: 1530px){
+            padding-left: 0!important;
+            padding-right: 0!important;
+            width: 1500px;
+        }
+        .ari-column{
+            @media(min-width: 1530px){
+                padding-left: 0!important;
+                padding-right: 0!important;  
+            }   
+        }
+    }
+}
+
+
+
+
+//==== MOBILE FIRST - STYLES OUTSIDE OF A MEDIA QUERY SHOULD BE FOR MOBILE AND UP  ====//
+
+//===[ INNER PAGES ]===//
+
+
+
+//===[ HEADER ]===//
+
+
+
+//===[ HERO SHOT ]===//
+
+
+
+//===[ MAIN CONTENT ]===//
+
+
+
+//===[ FOOTER ]===//
+
+
