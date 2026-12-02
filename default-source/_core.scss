@@ -31,3 +31,64 @@ $primary-dark: #6ba32f !default;
         #{$prop}: calc(#{$min}px + (#{$max} - #{$min}) * ((100vw - #{$min-vw}px) / (#{$max-vw} - #{$min-vw})));
     }
 }
+@mixin screen-xs(){
+    @media (min-width: 320px) and (max-width: 767px){
+      @content;
+    }
+}
+
+@mixin screen-sm-min(){
+    @media (min-width: 768px){
+      @content;
+    }
+}
+
+@mixin screen-sm(){
+    @media (min-width: 768px) and (max-width: 991px){
+      @content;
+    }
+}
+
+@mixin screen-md-min(){
+    @media (min-width: 992px){
+      @content;
+    }
+}
+
+@mixin screen-md(){
+    @media (min-width: 992px) and (max-width: 1199px){
+      @content;
+    }
+}
+
+@mixin screen-md-max(){
+    @media (max-width: 1199px){
+      @content;
+    }
+}
+@mixin screen-lg(){
+    @media (min-width: 1200px){
+      @content;
+    }
+}
+
+.btn{
+    display: inline-block;
+    margin-bottom: 0;
+    font-weight: normal;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    touch-action: manipulation;
+    cursor: pointer;
+    background-image: none;
+    border: 1px solid transparent;
+    padding: 6px 12px;
+    font-size: 14px;
+    line-height: 1.42857;
+    border-radius: 0;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}

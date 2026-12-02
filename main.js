@@ -8,7 +8,7 @@ import * as cheerio from 'cheerio';
 
 // =============================== CONFIG ===============================
 // Sitio del dealer a previsualizar. Cambia esta URL y corre `npm run dev`.
-const SITE_URL = 'https://tsvr2rzf.dealerspike-clients.com/';
+const SITE_URL = 'https://jbdm2dt7.dealerspike-clients.com/';
 
 // Navegador a usar: 'chrome' o 'edge'. Debe estar instalado en el sistema.
 const BROWSER = 'chrome';
@@ -100,6 +100,16 @@ async function resolveSiteFolder(url) {
 
     if (await exists(siteDir)) {
         console.log(`Carpeta existente: ${siteDir} (usando sus archivos)`);
+        // Copia los archivos de default-source que falten (p. ej. _variables.scss)
+        // sin sobrescribir los que ya existen en la carpeta del dealer.
+        const defaults = await readdir(DEFAULT_SOURCE, { withFileTypes: true });
+        for (const file of defaults) {
+            const target = join(siteDir, file.name);
+            if (!(await exists(target))) {
+                await cp(join(DEFAULT_SOURCE, file.name), target, { recursive: true });
+                console.log(`  + Copiado archivo faltante: ${file.name}`);
+            }
+        }
     } else {
         console.log(`Nueva carpeta: ${siteDir} (copiando ${DEFAULT_SOURCE})`);
         await mkdir(siteDir, { recursive: true });
@@ -168,14 +178,23 @@ async function getJsPaths(directory) {
 async function compileAndInject(page, siteDir) {
     try {
         const scssPaths = await getScssPaths(siteDir);
+        // Cada archivo se compila por separado: si uno falla, los demás se
+        // siguen inyectando. Si falta un parcial en la carpeta del dealer,
+        // se busca en default-source.
         const compiledCSSArray = await Promise.all(
             scssPaths.map(async (path) => {
-                const scssCode = await readFile(path, 'utf-8');
-                const { css } = sass.compileString(SCSS_PREAMBLE + scssCode, {
-                    url: pathToFileURL(path),
-                    silenceDeprecations: SILENCE_DEPRECATIONS,
-                });
-                return css;
+                try {
+                    const scssCode = await readFile(path, 'utf-8');
+                    const { css } = sass.compileString(SCSS_PREAMBLE + scssCode, {
+                        url: pathToFileURL(path),
+                        loadPaths: [resolve(siteDir), resolve(DEFAULT_SOURCE)],
+                        silenceDeprecations: SILENCE_DEPRECATIONS,
+                    });
+                    return css;
+                } catch (error) {
+                    console.error(`Error compiling ${path}:\n${error.message}`);
+                    return '';
+                }
             })
         );
 
