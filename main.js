@@ -5,10 +5,11 @@ import { pathToFileURL } from 'url';
 import * as sass from 'sass';
 import chokidar from 'chokidar';
 import * as cheerio from 'cheerio';
+process.loadEnvFile();
 
 // =============================== CONFIG ===============================
 // Sitio del dealer a previsualizar. Cambia esta URL y corre `npm run dev`.
-const SITE_URL = 'https://jbdm2dt7.dealerspike-clients.com/';
+const SITE_URL = process.env.SITE_URL;
 
 // Navegador a usar: 'chrome' o 'edge'. Debe estar instalado en el sistema.
 const BROWSER = 'chrome';
